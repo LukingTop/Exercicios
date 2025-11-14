@@ -20,6 +20,12 @@ from django.urls import path, include
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('', include('meusite.urls')),
+
+    # expõe a API em /api/
+    path('api/', include('apiprojeto.urls')),
+
+    # login para a Browsable API (opcional, útil para testar POST/PUT/DELETE)
+    path('api-auth/', include('rest_framework.urls')),
 ]
 
 handler404 = 'meusite.views.custom_404_view'
